@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="DepoGerbongRWL" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="11a1271d-088f-4322-b78b-75256f56e6e0">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="TANGGAL_CETAK" class="java.util.Date"/>
+	<parameter name="REPORT_DIR" class="java.lang.String"/>
+	<queryString language="SQL">
+		<![CDATA[SELECT * FROM armada_mutasi;]]>
+	</queryString>
+	<field name="nomor_armada" class="java.lang.String"/>
+	<field name="jenis_gerbong" class="java.lang.String"/>
+	<field name="kapasitas_muat" class="java.lang.String"/>
+	<field name="tanggal_md" class="java.sql.Date"/>
+	<field name="p24_akhir" class="java.sql.Date"/>
+	<field name="p24_lanjut" class="java.sql.Date"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="94" splitType="Stretch">
+			<staticText>
+				<reportElement x="75" y="0" width="480" height="25" uuid="5e704dfd-8d4b-419b-aa18-21c7631362dd"/>
+				<textElement textAlignment="Center">
+					<font fontName="Times New Roman" size="18" isBold="true"/>
+				</textElement>
+				<text><![CDATA[PT KERETA API INDONESIA ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="75" y="25" width="480" height="25" uuid="a9391658-2f10-4d6c-9f2b-d163e73b08bd"/>
+				<textElement textAlignment="Center">
+					<font fontName="Times New Roman" size="18" isBold="true"/>
+				</textElement>
+				<text><![CDATA[DAERAH OPERASI VI YOGYAKARTA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="75" y="50" width="480" height="22" uuid="eb41c6e5-2ac3-4e71-9850-04a7fbc7a55b"/>
+				<textElement textAlignment="Center">
+					<font fontName="Times New Roman" size="18" isBold="true"/>
+				</textElement>
+				<text><![CDATA[UPT DEPO GERBONG REWULU (RWL)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="75" y="72" width="480" height="20" uuid="c50b5905-0d9a-4794-b5d0-a6ae423367de"/>
+				<textElement textAlignment="Center">
+					<font fontName="Times New Roman" size="12" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Jl. St. Rewulu, Watu, Argomulyo, Sedayu, Bantul, Yogyakarta 55752]]></text>
+			</staticText>
+			<image>
+				<reportElement x="0" y="0" width="90" height="91" uuid="8b5948f6-cb4a-4bd2-986a-009fbbaee818"/>
+				<imageExpression><![CDATA[new java.io.File("src/tugaspert10/Logo-Baru-PT-KAI.jpg").getAbsolutePath()]]></imageExpression>
+			</image>
+		</band>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="25">
+			<staticText>
+				<reportElement x="0" y="0" width="100" height="20" uuid="53f72498-2a81-440d-89b7-79ce38c7ad69"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[Nomor Armada]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="100" y="0" width="90" height="20" uuid="6d9a9e96-5d8f-47d1-b219-d94d8f9b1cd1"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[Jenis Gerbong]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="205" y="0" width="93" height="20" uuid="a87dae49-ac84-4421-a818-a01f65b25e69"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[Kapasitas Muat]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="310" y="0" width="81" height="20" uuid="6d64129e-04d7-423d-8daa-d54950c9ea88"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[Tanggal MD]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="401" y="0" width="67" height="20" uuid="6ab98c83-1ed4-48ae-af01-ee926064b811"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[P24 Akhir]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="478" y="0" width="77" height="20" uuid="3115d338-7d62-4171-8ae6-0d3f7e4bee66"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[P24 Lanjut]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="173">
+			<textField>
+				<reportElement x="0" y="0" width="100" height="20" uuid="39318abd-68d5-4fc3-9323-f6d32169e74f"/>
+				<textFieldExpression><![CDATA[$F{nomor_armada}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="100" y="0" width="90" height="20" uuid="a5b79917-65d3-4c31-a49e-47f1cd30b692"/>
+				<textFieldExpression><![CDATA[$F{jenis_gerbong}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="205" y="0" width="93" height="20" uuid="f5b44e8a-1436-4f68-9908-184b060ecf27"/>
+				<textFieldExpression><![CDATA[$F{kapasitas_muat}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="310" y="0" width="81" height="20" uuid="52769051-5da3-4cbf-9c1e-ab2e973affbc"/>
+				<textFieldExpression><![CDATA[$F{tanggal_md}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="401" y="0" width="67" height="20" uuid="f593e3dc-8196-436a-9b1b-6244b62be8f8"/>
+				<textFieldExpression><![CDATA[$F{p24_akhir}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="478" y="0" width="77" height="20" uuid="db1b27a0-930c-4f5f-9422-83bf54921715"/>
+				<textFieldExpression><![CDATA[$F{p24_lanjut}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="45">
+			<staticText>
+				<reportElement x="359" y="10" width="66" height="20" uuid="cc30f38c-a032-4f4c-8906-52a190fce116"/>
+				<textElement>
+					<font fontName="Times New Roman" size="12"/>
+				</textElement>
+				<text><![CDATA[Yogyakarta,]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="425" y="10" width="130" height="20" uuid="32904f0c-089a-40e0-8d8c-83dd6917fa4b"/>
+				<textFieldExpression><![CDATA[new java.text.SimpleDateFormat("dd MMMM yyyy").format($P{TANGGAL_CETAK})]]></textFieldExpression>
+			</textField>
+		</band>
+	</columnFooter>
+	<pageFooter>
+		<band height="54" splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="60">
+			<staticText>
+				<reportElement x="359" y="20" width="196" height="20" uuid="508a5de5-910d-42fc-bb8d-c47150049cc1"/>
+				<textElement textAlignment="Center">
+					<font fontName="Times New Roman" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[H. Afwan Zulkarnain, S.STP., M.Si.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="359" y="40" width="196" height="20" uuid="8edaf110-758a-4b5e-a15f-49b92d5d5d52"/>
+				<textElement textAlignment="Center">
+					<font fontName="Times New Roman" size="12"/>
+				</textElement>
+				<text><![CDATA[Kepala UPT Depo Gerbong Rewulu]]></text>
+			</staticText>
+		</band>
+	</summary>
+</jasperReport>
